@@ -16,6 +16,13 @@ typedef struct {
     int16_t turn_tolerance_deg_x10;
 } MazeMotionConfig;
 
+typedef struct {
+    uint8_t (*start)(MazeMotionCommand cmd, const MazeMotionConfig *config);
+    MazeMotionStatus (*poll)(MazeMotionCommand cmd, const MazeMotionConfig *config);
+    void (*stop_now)(void);
+} MazeMotionDriver;
+
+void maze_motion_bind_driver(const MazeMotionDriver *driver);
 void maze_motion_init(const MazeMotionConfig *config);
 void maze_motion_start(MazeMotionCommand cmd);
 MazeMotionStatus maze_motion_poll(void);

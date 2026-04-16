@@ -1,5 +1,10 @@
 # STM32 Maze Software Architecture
 
+Companion hardware/software contract:
+
+- `docs/stm32_maze_interface_contract.md`
+- `docs/stm32_maze_parameter_checklist.md`
+
 ## Goal
 
 Turn the current PC-side demo logic into a layered embedded design that can run on an STM32F103-based maze car.
@@ -36,6 +41,11 @@ The hardware-specific implementations should live beside your existing BSP or dr
 - `motor_driver.c`
 - `eeprom_driver.c`
 - `bluetooth_debug.c`
+
+The glue layer can bind those board drivers into the maze modules through:
+
+- `maze_sensor_bind_driver()`
+- `maze_motion_bind_driver()`
 
 ## Data flow
 
